@@ -18,8 +18,8 @@ jobs:
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
 
-      - name: Uruchom backend i baze
-        run: docker compose up -d --build --wait backend
+      - name: Uruchom backend, baze, cache i log
+        run: docker compose up -d --build --wait backend log redis
 
       - name: Uruchom testy
         run: docker compose exec -T backend pytest -v
